@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InstaLatte - Premium Instant Coffee</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLE & RESET --- */
+        :root {
+            --cream-bg: #FDFBF7;
+            --cream-dark: #EFEBE0;
+            --coffee-dark: #4B3621;
+            --coffee-light: #A1887F;
+            --gold-accent: #D4AF37;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--cream-bg);
+            color: var(--coffee-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- UTILITIES & ANIMATION --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- HEADER / HERO SECTION --- */
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(to bottom, #fff, var(--cream-bg));
+        }
+
+        .logo-container {
+            margin-bottom: 20px;
+        }
+
+        .logo-img {
+            max-width: 200px; /* Sesuaikan ukuran logo */
+            height: auto;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            color: var(--coffee-dark);
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: var(--coffee-light);
+            margin-bottom: 30px;
+        }
+
+        /* --- ABOUT PRODUCT --- */
+        .section {
+            padding: 60px 0;
+        }
+
+        .info-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(75, 54, 33, 0.05);
+            text-align: center;
+            border: 1px solid var(--cream-dark);
+        }
+
+        /* --- MEDIA GRID (Poster & Video) --- */
+        .media-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .media-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            background: #000;
+        }
+
+        .media-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .media-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .media-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .media-label {
+            text-align: center;
+            margin-top: 15px;
+            font-weight: 600;
+            color: var(--coffee-light);
+        }
+
+        /* --- PDF SECTION --- */
+        .pdf-section {
+            background-color: var(--coffee-dark);
+            color: var(--cream-bg);
+            text-align: center;
+            border-radius: 20px;
+            padding: 50px;
+            margin-bottom: 50px;
+        }
+
+        .pdf-section h2 {
+            color: var(--gold-accent);
+            margin-bottom: 20px;
+        }
+
+        .btn-download {
+            display: inline-block;
+            background-color: var(--gold-accent);
+            color: var(--coffee-dark);
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn-download:hover {
+            background-color: #fff;
+            transform: translateY(-3px);
+        }
+
+        /* --- FOOTER / CONTACT --- */
+        footer {
+            background-color: #3E2723;
+            color: var(--cream-bg);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+        }
+
+        .contact-item i {
+            color: var(--gold-accent);
+            font-size: 1.5rem;
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero-text h1 { font-size: 2.5rem; }
+            .media-grid { grid-template-columns: 1fr; }
+            .contact-info { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container reveal">
+            <div class="logo-container">
+                <img src="logo.png" alt="Logo InstaLatte" class="logo-img">
+            </div>
+            <div class="hero-text">
+                <h1>Rasa yang berkelas untuk hari yang berkualitas</h1>
+                <p>Segarkan harimu coba instalatte hari ini!</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="info-card reveal">
+                <h2>Tentang InstaLatte</h2>
+                <p style="margin-top: 15px;">
+                    InstaLatte menghadirkan biji kopi pilihan Arabika yang dipadukan dengan susu full cream berkualitas tinggi. 
+                    Tanpa ampas, lembut di lambung, dan praktis. Cocok untuk menemani produktivitas harian Anda atau sekadar bersantai di sore hari.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 30px;" class="reveal">Galeri Produk</h2>
+            
+            <div #class="media-grid">
+                <div class="reveal">
+                    <div class="media-item" align="center">
+                        <img src="kopi.jpg" alt="Poster Iklan InstaLatte">
+                    </div>
+                    <div class="media-label">Poster Resmi</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 30px;" class="reveal">Video</h2>
+            <div class="reveal">
+                <div class="media-item">
+                    <video controls autoplay muted playsinline>
+                        <source src="video.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="media-label">Video Komersial</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="pdf-section reveal">
+                <h2>perhitungan modal usaha dan keutungan</h2>
+                <p>Unduh pdf lengkapnya.</p>
+                
+                <a href="filePdf.pdf" download class="btn-download">
+                    <i class="fas fa-file-pdf"></i> Download Brosur (PDF)
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <h3 style="margin-bottom: 30px; color: var(--gold-accent);">Hubungi Kami</h3>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>+62 812-3456-7890</span>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fab fa-instagram"></i>
+                    <span>@InstaLatte.id</span>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>hello@instalatte.com</span>
+                </div>
+            </div>
+
+            <div class="copyright">
+                &copy; 2025 InstaLatte Indonesia. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Fungsi sederhana untuk mendeteksi scroll dan memunculkan elemen
+        window.addEventListener('scroll', reveal);
+
+        function reveal(){
+            var reveals = document.querySelectorAll('.reveal');
+
+            for(var i = 0; i < reveals.length; i++){
+                var windowheight = window.innerHeight;
+                var revealtop = reveals[i].getBoundingClientRect().top;
+                var revealpoint = 150;
+
+                if(revealtop < windowheight - revealpoint){
+                    reveals[i].classList.add('active');
+                }
+                else{
+                    reveals[i].classList.remove('active');
+                }
+            }
+        }
+        
+        // Panggil sekali saat loading agar header langsung muncul
+        reveal();
+    </script>
+
+</body>
+</html>
